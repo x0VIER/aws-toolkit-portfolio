@@ -1,0 +1,28 @@
+{
+  "Comment": "A simple workflow that invokes a Lambda function and waits for a second.",
+  "StartAt": "InvokeLambda",
+  "States": {
+    "InvokeLambda": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:REGION:ACCOUNT_ID:function:MyExampleLambdaFunction",
+        "Payload.$": "$"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 6,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "WaitState"
+    },
+    "WaitState": {
+      "Type": "Wait",
+      "Seconds": 5,
+      "End": true
+    }
+  }
+}

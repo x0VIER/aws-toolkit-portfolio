@@ -1,0 +1,30 @@
+{
+  "scaling_policies": [
+    {
+      "service_type": "ec2",
+      "asg_name": "my-web-app-asg",
+      "metric_name": "CPUUtilization",
+      "namespace": "AWS/EC2",
+      "statistic": "Average",
+      "period": 300,
+      "scale_up_threshold": 70.0,
+      "scale_down_threshold": 30.0,
+      "adjustment_type": "ChangeInCapacity",
+      "adjustment_value": 1,
+      "region": "us-east-1"
+    },
+    {
+      "service_type": "ecs",
+      "cluster_name": "production-cluster",
+      "service_name": "frontend-service",
+      "metric_name": "MemoryUtilization",
+      "namespace": "AWS/ECS",
+      "statistic": "Average",
+      "period": 300,
+      "scale_up_threshold": 75.0,
+      "scale_down_threshold": 25.0,
+      "adjustment_value": 1,
+      "region": "eu-west-1"
+    }
+  ]
+}

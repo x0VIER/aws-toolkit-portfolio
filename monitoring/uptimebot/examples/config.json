@@ -1,0 +1,21 @@
+[
+  {
+    "id": "my-website-homepage",
+    "type": "http",
+    "url": "https://www.example.com",
+    "method": "GET",
+    "expected_status": 200,
+    "expected_content": "Welcome",
+    "alert_threshold": 2,
+    "alert_topic_arn": "arn:aws:sns:REGION:ACCOUNT_ID:UptimeBotAlerts" 
+  },
+  {
+    "id": "my-api-healthcheck",
+    "type": "http",
+    "url": "https://api.example.com/health",
+    "method": "GET",
+    "expected_status": 200,
+    "alert_threshold": 3,
+    "alert_topic_arn": "arn:aws:sns:REGION:ACCOUNT_ID:UptimeBotAlerts" 
+  }
+]

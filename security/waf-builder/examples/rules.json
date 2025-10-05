@@ -1,0 +1,63 @@
+[
+  {
+    "Name": "AWS-Managed-CommonRuleSet",
+    "Priority": 1,
+    "Action": "COUNT",
+    "Statement": {
+      "ManagedRuleGroupStatement": {
+        "VendorName": "AWS",
+        "Name": "AWSManagedRulesCommonRuleSet",
+        "ExcludedRules": []
+      }
+    }
+  },
+  {
+    "Name": "AWS-Managed-SQLiRuleSet",
+    "Priority": 2,
+    "Action": "BLOCK",
+    "Statement": {
+      "ManagedRuleGroupStatement": {
+        "VendorName": "AWS",
+        "Name": "AWSManagedRulesSQLiRuleSet",
+        "ExcludedRules": []
+      }
+    }
+  },
+  {
+    "Name": "BlockSpecificIP",
+    "Priority": 3,
+    "Action": "BLOCK",
+    "Statement": {
+      "IPSetReferenceStatement": {
+        "ARN": "arn:aws:wafv2:us-east-1:123456789012:regional/ipset/ExampleIPSet/a1b2c3d4-e5f6-7890-1234-567890abcdef"
+      }
+    },
+    "VisibilityConfig": {
+      "SampledRequestsEnabled": true,
+      "CloudWatchMetricsEnabled": true,
+      "MetricName": "BlockSpecificIPMetric"
+    }
+  },
+  {
+    "Name": "BlockBadBots",
+    "Priority": 4,
+    "Action": "BLOCK",
+    "Statement": {
+      "ByteMatchStatement": {
+        "SearchString": "badbot",
+        "FieldToMatch": {
+          "SingleHeader": {
+            "Name": "User-Agent"
+          }
+        },
+        "TextTransformations": [
+          {
+            "Priority": 0,
+            "Type": "LOWERCASE"
+          }
+        ],
+        "PositionalConstraint": "CONTAINS"
+      }
+    }
+  }
+]

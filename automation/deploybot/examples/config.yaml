@@ -1,0 +1,33 @@
+
+aws_region: us-east-1
+
+applications:
+  my-webapp:
+    s3_website:
+      bucket_name: my-unique-webapp-bucket-12345 # Must be globally unique
+      source_dir: ./frontend/dist
+    lambda_function:
+      function_name: my-webapp-api
+      runtime: python3.9
+      handler: lambda_function.handler
+      role_arn: arn:aws:iam::123456789012:role/LambdaExecutionRole # Replace with your Lambda execution role ARN
+      zip_file_path: ./lambda_function.zip
+      description: A sample Lambda function for my-webapp
+      timeout: 30
+      memory: 128
+    cloudformation_stack:
+      stack_name: my-webapp-infra
+      template_path: ./cloudformation_template.yaml
+      parameters:
+        - KeyName: MyKeyPair # Example parameter, replace with actual CloudFormation parameters
+        - InstanceType: t2.micro
+      capabilities:
+        - CAPABILITY_IAM
+        - CAPABILITY_NAMED_IAM
+
+  another-app:
+    s3_website:
+      bucket_name: another-unique-app-bucket-67890
+      source_dir: ./another-app-frontend/dist
+    # ... other components for another-app
+

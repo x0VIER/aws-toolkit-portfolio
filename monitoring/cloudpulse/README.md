@@ -34,7 +34,7 @@ CloudPulse is a powerful command-line tool for fetching real-time metrics from y
 3.  **Download the script:**
 
     ```bash
-    wget https://raw.githubusercontent.com/manus-team/cloudpulse/main/cloudpulse.py
+    wget https://raw.githubusercontent.com/x0VIER/cloudpulse/main/cloudpulse.py
     chmod +x cloudpulse.py
     ```
 
